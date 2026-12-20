@@ -58,7 +58,36 @@ Result: 17,113 calls before any filtering. The truth VCF has 15,829 records in t
 1. Compare calls with the truth set using RTG Tools `vcfeval` (restricted to the high-confidence BED and the 10 Mb region, sweeping QUAL to get full precision-recall curves).
 2. Repeat with FreeBayes and GATK HaplotypeCaller.
 3. Report precision, recall, F1 and runtime per caller, separately for SNPs and indels.
+**4. Evaluation with RTG Tools vcfeval** (inside the GIAB high-confidence BED, restricted to the 10 Mb region, sweeping QUAL):
 
+```bash
+RTG_MEM=1500m rtg vcfeval \
+  -b resources/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz \
+  -c results/calls/bcftools.vcf.gz \
+  -t resources/ref_chr20.sdf \
+  -e resources/HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed \
+  --region chr20:10000000-20000000 \
+  -f QUAL --threads 2 \
+  -o results/eval_bcftools
+```
+
+## Results: bcftools
+
+Without a QUAL cutoff, SNPs and indels (the "non-SNP" class, which also contains a few other variant types) behave quite differently:
+
+| | SNP | Indel (non-SNP) | Combined |
+|---|---|---|---|
+| Truth variants | 13,302 | 2,070 | 15,372 |
+| True positives | 13,199 | 1,968 | 15,167 |
+| False positives | 56 | 90 | 146 |
+| False negatives | 103 | 102 | 205 |
+| Precision | 0.9958 | 0.9562 | 0.9905 |
+| Recall | 0.9923 | 0.9507 | 0.9867 |
+| F-measure | 0.9940 | 0.9535 | 0.9886 |
+
+- Indels are 13.5% of the truth variants but produce 62% of the false positives (90 of 146).
+- Vcfeval chose a QUAL cutoff of 7.246 for the best combined F-measure (0.9887). Compared with no cutoff, it removed 15 false positives but also lost 11 true positives, so the effect was very small.
+- All numbers are inside the high-confidence regions only, for one sample and one 10 Mb region.
 ## Status
 - [x] Reference, truth set and read slice prepared and checked
 - [x] bcftools calling
