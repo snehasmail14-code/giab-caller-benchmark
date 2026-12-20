@@ -91,7 +91,7 @@ Without a QUAL cutoff, SNPs and indels (the "non-SNP" class, which also contains
 ## Status
 - [x] Reference, truth set and read slice prepared and checked
 - [x] bcftools calling
-- [ ] vcfeval evaluation of bcftools
+- [x ] vcfeval evaluation of bcftools
 - [ ] FreeBayes and GATK
 - [ ] Comparison table, plots and written interpretation
 
@@ -121,4 +121,4 @@ Large files are excluded with `.gitignore` and can be regenerated with the comma
 - Krusche P. et al. Best practices for benchmarking germline small-variant calls in human genomes. Nat Biotechnol 37, 555-560 (2019). doi:10.1038/s41587-019-0054-x
 - Cleary J.G. et al. Comparing variant call files for performance benchmarking of next-generation sequencing variant calling pipelines. bioRxiv (2015). doi:10.1101/023754
 
-(c) 2026 Sneha Sharma. All rights reserved..
+(c) 2026 Sneha Sharma. All rights reserved.
