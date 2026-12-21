@@ -1,0 +1,2 @@
+bcftools mpileup+call: real 1m30.844s user 1m31.807s sys 0m5.532s (single run, output to /tmp)
+freebayes | bcftools view: real 2m3.642s user 2m2.760s sys 0m6.444s (single run)
