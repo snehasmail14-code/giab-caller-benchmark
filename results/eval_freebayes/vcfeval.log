@@ -1,0 +1,88 @@
+2026-12-21 06:42:17 serial = 27182818284
+2026-12-21 06:42:17 email = anon
+2026-12-21 06:42:17 RTG version = RTG Tools 3.13 / Core c27844a5bb (2025-05-27)
+2026-12-21 06:42:17 awt.toolkit = sun.awt.X11.XToolkit
+2026-12-21 06:42:17 file.encoding = UTF-8
+2026-12-21 06:42:17 file.separator = /
+2026-12-21 06:42:17 host.name = SnehaLaptop
+2026-12-21 06:42:17 java.awt.graphicsenv = sun.awt.X11GraphicsEnvironment
+2026-12-21 06:42:17 java.awt.printerjob = sun.print.PSPrinterJob
+2026-12-21 06:42:17 java.class.path = /home/sneha/miniconda3/envs/check/share/rtg-tools-3.13-1/RTG.jar
+2026-12-21 06:42:17 java.class.version = 55.0
+2026-12-21 06:42:17 java.home = /home/sneha/miniconda3/envs/check
+2026-12-21 06:42:17 java.io.tmpdir = /tmp
+2026-12-21 06:42:17 java.library.path = /home/sneha/miniconda3/envs/check/share/rtg-tools-3.13-1
+2026-12-21 06:42:17 java.runtime.name = OpenJDK Runtime Environment
+2026-12-21 06:42:17 java.runtime.version = 11.0.1+13-LTS
+2026-12-21 06:42:17 java.specification.name = Java Platform API Specification
+2026-12-21 06:42:17 java.specification.vendor = Oracle Corporation
+2026-12-21 06:42:17 java.specification.version = 11
+2026-12-21 06:42:17 java.vendor = Azul Systems, Inc.
+2026-12-21 06:42:17 java.vendor.url = http://www.azulsystems.com/
+2026-12-21 06:42:17 java.vendor.url.bug = http://www.azulsystems.com/support/
+2026-12-21 06:42:17 java.vendor.version = Zulu11.2+3
+2026-12-21 06:42:17 java.version = 11.0.1
+2026-12-21 06:42:17 java.version.date = 2018-10-16
+2026-12-21 06:42:17 java.vm.compressedOopsMode = Zero based
+2026-12-21 06:42:17 java.vm.info = mixed mode
+2026-12-21 06:42:17 java.vm.name = OpenJDK 64-Bit Server VM
+2026-12-21 06:42:17 java.vm.specification.name = Java Virtual Machine Specification
+2026-12-21 06:42:17 java.vm.specification.vendor = Oracle Corporation
+2026-12-21 06:42:17 java.vm.specification.version = 11
+2026-12-21 06:42:17 java.vm.vendor = Azul Systems, Inc.
+2026-12-21 06:42:17 java.vm.version = 11.0.1+13-LTS
+2026-12-21 06:42:17 jdk.debug = release
+2026-12-21 06:42:17 lang.version = 11.0.1
+2026-12-21 06:42:17 line.separator = 
+
+2026-12-21 06:42:17 models.dir = /home/sneha/miniconda3/envs/check/share/rtg-tools-3.13-1/models
+2026-12-21 06:42:17 nashorn.option.no.deprecation.warning = true
+2026-12-21 06:42:17 os.arch = amd64
+2026-12-21 06:42:17 os.freememory = 2357600256
+2026-12-21 06:42:17 os.name = Linux
+2026-12-21 06:42:17 os.totalmemory = 3016282112
+2026-12-21 06:42:17 os.version = 6.18.58.1-microsoft-standard-WSL2
+2026-12-21 06:42:17 path.separator = :
+2026-12-21 06:42:17 polyglot.js.nashorn-compat = true
+2026-12-21 06:42:17 processor.arch = amd64
+2026-12-21 06:42:17 processor.count = 4
+2026-12-21 06:42:17 references.dir = /home/sneha/miniconda3/envs/check/share/rtg-tools-3.13-1/references
+2026-12-21 06:42:17 runtime.freememory = 44477920
+2026-12-21 06:42:17 runtime.maxmemory = 2713714688
+2026-12-21 06:42:17 runtime.totalMemory = 48234496
+2026-12-21 06:42:17 sun.arch.data.model = 64
+2026-12-21 06:42:17 sun.boot.library.path = /home/sneha/miniconda3/envs/check/lib
+2026-12-21 06:42:17 sun.cpu.endian = little
+2026-12-21 06:42:17 sun.cpu.isalist = 
+2026-12-21 06:42:17 sun.io.unicode.encoding = UnicodeLittle
+2026-12-21 06:42:17 sun.java.command = /home/sneha/miniconda3/envs/check/share/rtg-tools-3.13-1/RTG.jar vcfeval -b resources/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz -c results/calls/freebayes.vcf.gz -t resources/ref_chr20.sdf -e resources/HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed --region chr20:10000000-20000000 -f QUAL --threads 2 -o results/eval_freebayes
+2026-12-21 06:42:17 sun.java.launcher = SUN_STANDARD
+2026-12-21 06:42:17 sun.jnu.encoding = UTF-8
+2026-12-21 06:42:17 sun.management.compiler = HotSpot 64-Bit Tiered Compilers
+2026-12-21 06:42:17 sun.os.patch.level = unknown
+2026-12-21 06:42:17 talkback = true
+2026-12-21 06:42:17 usage = false
+2026-12-21 06:42:17 user.dir = /home/sneha/giab-caller-benchmark
+2026-12-21 06:42:17 user.home = /home/sneha
+2026-12-21 06:42:17 user.language = en
+2026-12-21 06:42:17 user.name = sneha
+2026-12-21 06:42:17 user.timezone = Etc/UTC
+2026-12-21 06:42:17 vendor = Azul Systems, Inc.
+2026-12-21 06:42:17 gzipfix.enabled = true
+2026-12-21 06:42:17 Command line arguments: rtg vcfeval -b resources/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz -c results/calls/freebayes.vcf.gz -t resources/ref_chr20.sdf -e resources/HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed --region chr20:10000000-20000000 -f QUAL --threads 2 -o results/eval_freebayes
+2026-12-21 06:42:17 Run Id: 20c747d5-a1c1-4c21-a876-dc2c835c6a3d
+2026-12-21 06:42:17 Referenced SDF-ID: 5f9314ed-9b2b-4bc1-8146-97b453dce615 Type: DNA Sequences: 1 Max-Length: 64444167 Min-Length: 64444167 Arm: UNKNOWN
+2026-12-21 06:42:19 Variant orientors per pass: [unphased (2 haplotypes):unphased (2 haplotypes)]
+2026-12-21 06:42:22 Reference chr20 baseline contains 15829 variants.
+2026-12-21 06:42:22 Reference chr20 calls contains 17083 variants.
+2026-12-21 06:42:24 Reference chr20 had maximum path complexity of 62 at chr20:19858118-19858590
+2026-12-21 06:42:28 Fraction of calls outside evaluation regions: 0.0897 (1502/16748)
+2026-12-21 06:42:29 Representation bias correction factor for SNP 13226/12661.5 = 1.0445839750424515
+2026-12-21 06:42:29 Representation bias correction factor for NON_SNP 1998/2562.5 = 0.7797073170731708
+2026-12-21 06:42:29 Selected score threshold using: maximized F-measure
+2026-12-21 06:42:29 Threshold  True-pos-baseline  True-pos-call  False-pos  False-neg  Precision  Sensitivity  F-measure
+----------------------------------------------------------------------------------------------------
+    0.073              15192          14903         88        180     0.9941       0.9883     0.9912
+     None              15224          14933        313        148     0.9795       0.9904     0.9849
+
+2026-12-21 06:42:29 Finished successfully in 12 s.
