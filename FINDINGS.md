@@ -135,7 +135,8 @@ Tool versions: bcftools 1.25, FreeBayes v1.3.10, RTG Tools 3.13.
 | FreeBayes atomized | 313 | 83 | 396 |
 
 - **Evidence:** `results/eval_freebayes/` and `results/eval_freebayes_atomized/` (ROC files, last line).
-- **Status:** the numbers are Observed. The explanation (one wrong multi-base call is now counted as several SNP errors) is Untested.
+- **- **Test done:** `bcftools stats` on `fp.vcf.gz` of both runs. The original false-positive list (313 records) has 209 SNPs, 64 MNPs, 75 indels and 3 other records. The atomized list (396 records) has 318 SNPs, 0 MNPs, 78 indels and 0 other records.
+- **Status:** Supported. The 67 multi-base false positives (64 MNPs and 3 others) were split into SNPs, which fits non-SNP false positives falling by 65 and SNP false positives rising by 148. Not traced record by record, and the small rise in indels (75 to 78) is unexplained..
 - **Meaning:** atomizing changes how errors are counted. It does not make the caller better or worse.
 
 ### D5. Which caller is better on indels depends on how variants are written
