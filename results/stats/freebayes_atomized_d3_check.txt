@@ -1,0 +1,1 @@
+D3 freebayes_atomized: tp records 15392, tp-baseline 15221, diff 171; positions with >1 TP call 150; unique TP positions 15240; extra records at shared positions 152 (of 171); remaining 19 untested

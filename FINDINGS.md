@@ -123,8 +123,9 @@ Tool versions: bcftools 1.25, FreeBayes v1.3.10, RTG Tools 3.13.
 ### D3. Hypothesis: merged multi-base records explain most of this gap
 - **Test done:** FreeBayes calls were split with `bcftools norm -a` (atomize). Afterwards the MNP and other records were 0 (records 44,129 to 48,703: 45,320 SNPs, 3,383 indels), and vcfeval was run again with the same settings.
 - **What was seen:** the SNP gap shrank from -565 to +55 and the non-SNP gap from +274 to +116, so most of the gap went away, but not all of it. True positives in the baseline barely changed (15,224 vs 15,221) and false negatives stayed similar (148 vs 151), so the same variants were found. Only the way they were counted changed.
-- **Status:** Partially supported.
-- **Not explained:** the remaining +55 and +116 (bcftools has +10 and -3). One untested idea is that FreeBayes gives several overlapping calls for one truth variant.
+- **Status:** Mostly supported (152 of 171 extra TP calls explained).
+- **Follow-up test (D3 gap):** in eval_freebayes_atomized, tp.vcf.gz has 15,392 records at 15,240 unique positions; 150 positions carry more than one TP call. So 152 of the 171 extra TP calls (about 89%) are extra calls at a position that already has a TP call. Not checked: whether each shared position matches exactly one truth variant. The other 19 are untested (possibly nearby calls at different positions matching one truth variant). Evidence: results/stats/freebayes_atomized_d3_check.txt.
+- **Not explained:** the remaining 19 extra TP calls (the original gap after atomizing was +55 SNP and +116 non-SNP; bcftools has +10 and -3).
 
 ### D4. Atomizing moves errors between the SNP and non-SNP classes
 - **What was seen:**
@@ -191,7 +192,7 @@ The original and atomized FreeBayes columns describe the same calls counted in t
 ## Not done yet
 - GATK HaplotypeCaller (needs more memory than the 3 GB laptop has, so the region will have to be split).
 - Repeated runs for runtime.
-- Investigation of the part of D3 that is still unexplained.
+- Investigation of the remaining 19 extra TP calls in D3.
 - Results split by genomic context (repeats, difficult regions) with the GIAB stratifications.
 - Other samples or regions.
 
