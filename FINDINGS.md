@@ -229,7 +229,7 @@ The original and atomized FreeBayes columns describe the same calls counted in t
 - Other samples or regions.
 
 ## Limitations
-One sample and one 10 Mb region, so the results should not be generalised to the whole genome. The GIAB high-confidence regions leave out hard parts of the genome, so real accuracy would be lower. Best-cutoff numbers are chosen with the truth set and are optimistic. Reads were subsampled to about 31x, and results may differ at other depths. Runtimes come from a single run each, and GATK used 4 threads while bcftools and FreeBayes used about one core, so the runtimes are not a same-resources comparison.
+One sample and one 10 Mb region, so the results should not be generalised to the whole genome. The GIAB high-confidence regions leave out hard parts of the genome, so real accuracy would be lower. Best-cutoff numbers are chosen with the truth set and are optimistic. Reads were subsampled to about 31x, and results may differ at other depths. Only one subsample (seed 42) was used, so variation between subsamples was not measured. Runtimes come from a single run each, and GATK used 4 threads while bcftools and FreeBayes used about one core, so the runtimes are not a same-resources comparison.
 
 ## How to check a number yourself
 ```bash

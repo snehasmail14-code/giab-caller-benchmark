@@ -153,7 +153,7 @@ Everything was run on a laptop with about 3 GB of RAM (WSL sees about 2.8 GB). T
 ## Limitations
 - One sample and one 10 Mb region, so results should not be generalised to the whole genome.
 - The truth set covers high-confidence regions only. Difficult regions (repeats, segmental duplications and others) are excluded, which makes performance look better than it would genome-wide.
-- Reads were subsampled to about 31x, and results can differ at other coverages.
+- Reads were subsampled to about 31x, and results can differ at other coverages. Only one subsample (seed 42) was used, so variation between subsamples was not measured.
 - Best-cutoff numbers are chosen using the truth set, so they are optimistic.
 - Runtimes come from a single run each, and GATK used 4 threads while bcftools and FreeBayes used about one core, so they are not a same-resources comparison.
 - FreeBayes SNP and indel numbers depend on how its variants are written (original vs atomized); see FINDINGS.md, section D.
