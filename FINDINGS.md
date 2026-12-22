@@ -172,32 +172,64 @@ Tool versions: bcftools 1.25, FreeBayes v1.3.10, RTG Tools 3.13.
 - **Status:** Observed.
 - **Caveat:** a single run each. The bcftools run wrote to `/tmp` and FreeBayes was piped through `bcftools view`, so conditions were not identical. Treat the difference as indicative only.
 
+### E2. GATK took about 4.5 times as long as bcftools, using more CPU cores
+- **What was seen:** GATK HaplotypeCaller 6 min 52.7 s real, compared with bcftools 1 min 30.8 s and FreeBayes 2 min 3.6 s. GATK's "user" time was 21 min 39.5 s, about 3 times its real time, because PairHMM used 4 threads. bcftools and FreeBayes used about one core. Peak Java memory was about 0.96 GB with -Xmx1500m.
+- **Evidence:** `results/stats/runtime.txt`.
+- **Status:** Observed.
+- **Caveat:** a single run each, with different numbers of threads, so this is not a same-resources comparison. In CPU time (user), GATK used about 14 times as much as bcftools.
+
+---
+
+## F. GATK HaplotypeCaller
+
+### F1. GATK needed extra preparation
+- **What was done:** GATK 4.6.2.0 was installed in a separate conda env (gatk), so the tools in env check stayed unchanged. A sequence dictionary (ref_chr20.dict) was made with CreateSequenceDictionary. The read slice had no @RG line, so a read group (ID:HG002, SM:HG002, PL:ILLUMINA, LB:lib1) was added with samtools addreplacerg into a new file, hg002.chr20_10-20Mb.rg.bam. The original BAM used for bcftools and FreeBayes was not changed.
+- **What was seen:** a 1 Mb test with -Xmx1500m used about 0.68 GB of Java memory, so the full 10 Mb region was run in one go (about 0.96 GB). GATK processed 2,104,637 reads (the same number as the slice) and filtered 17,338 for low mapping quality.
+- **Status:** Observed.
+
+### F2. GATK has the best overall result without a QUAL cutoff
+- **What was seen:** 16,935 records (13,970 SNP, 2,985 indel, 0 MNP, 278 multiallelic sites). Inside the BED: TP 15,233, FP 63, FN 139, precision 0.9959, recall 0.9910, F 0.9934. This is higher than bcftools (0.9886) and FreeBayes original (0.9849) without a cutoff, and also higher than FreeBayes at its best cutoff (0.9912).
+- **Evidence:** `results/stats/gatk_stats.txt`, `results/eval_gatk/summary.txt`.
+- **Status:** Observed (one sample, one 10 Mb region).
+
+### F3. A QUAL cutoff barely changes the GATK result
+- **What was seen:** the best cutoff (QUAL 39.640) gives F 0.9936, compared with 0.9934 for all calls. The lowest scores in the ROC files are 30.64 (SNP) and 31.60 (indel).
+- **Status:** Observed. Untested idea: GATK's default calling confidence of 30 already removes weak calls before they are written.
+
+### F4. GATK is much better on indels
+- **What was seen:** SNP: TP 13,211, FP 35, FN 91, P 0.9974, R 0.9932, F 0.9953. Indel: TP 2,022, FP 28, FN 48, P 0.9863, R 0.9768, F 0.9816. Indel F for the others: bcftools 0.9535, FreeBayes original 0.9518, FreeBayes atomized 0.9627. SNP + indel counts add up to the overall counts.
+- **Evidence:** `results/stats/gatk_eval_split.txt`, `results/eval_gatk/snp_roc.tsv.gz`, `results/eval_gatk/non_snp_roc.tsv.gz`.
+- **Status:** Observed. Untested idea: GATK re-assembles the local haplotypes in active regions, which is known to help with indels.
+
+### F5. For GATK, TP-call equals TP-baseline
+- **What was seen:** TP-call and TP-baseline are both 15,233 overall (SNP 13,211 / 13,211, indel 2,022 / 2,022). The gap seen for FreeBayes (D2, D3) does not appear for GATK.
+- **Status:** Observed. This fits the idea in D3 that the FreeBayes gap comes from how variants are written, but it does not prove it.
+
 ---
 
 ## Summary table (inside the high-confidence BED, no QUAL cutoff)
 
-| | bcftools | FreeBayes original | FreeBayes atomized |
-|---|---|---|---|
-| FP (combined) | 146 | 313 | 396 |
-| FN (combined) | 205 | 148 | 151 |
-| F-measure (combined) | 0.9886 | 0.9849 | 0.9825 |
-| SNP F-measure | 0.9940 | 0.9907 | 0.9856 |
-| Indel (non-SNP) F-measure | 0.9535 | 0.9518 | 0.9627 |
-| Runtime (real) | 1m 30.8s | 2m 3.6s | (same run) |
+| | bcftools | FreeBayes original | FreeBayes atomized | GATK |
+|---|---|---|---|---|
+| FP (combined) | 146 | 313 | 396 | 63 |
+| FN (combined) | 205 | 148 | 151 | 139 |
+| F-measure (combined) | 0.9886 | 0.9849 | 0.9825 | 0.9934 |
+| SNP F-measure | 0.9940 | 0.9907 | 0.9856 | 0.9953 |
+| Indel (non-SNP) F-measure | 0.9535 | 0.9518 | 0.9627 | 0.9816 |
+| Runtime (real) | 1m 30.8s | 2m 3.6s | (same run) | 6m 52.7s (4 threads) |
 
 The original and atomized FreeBayes columns describe the same calls counted in two ways.
 
 ---
 
 ## Not done yet
-- GATK HaplotypeCaller (needs more memory than the 3 GB laptop has, so the region will have to be split).
 - Repeated runs for runtime.
 - Investigation of the remaining 19 extra TP calls in D3.
 - Results split by genomic context (repeats, difficult regions) with the GIAB stratifications.
 - Other samples or regions.
 
 ## Limitations
-One sample and one 10 Mb region, so the results should not be generalised to the whole genome. The GIAB high-confidence regions leave out hard parts of the genome, so real accuracy would be lower. Best-cutoff numbers are chosen with the truth set and are optimistic. Reads were subsampled to about 31x, and results may differ at other depths.
+One sample and one 10 Mb region, so the results should not be generalised to the whole genome. The GIAB high-confidence regions leave out hard parts of the genome, so real accuracy would be lower. Best-cutoff numbers are chosen with the truth set and are optimistic. Reads were subsampled to about 31x, and results may differ at other depths. Runtimes come from a single run each, and GATK used 4 threads while bcftools and FreeBayes used about one core, so the runtimes are not a same-resources comparison.
 
 ## How to check a number yourself
 ```bash
