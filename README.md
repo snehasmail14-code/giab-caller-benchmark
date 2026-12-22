@@ -175,5 +175,9 @@ Large files are excluded with `.gitignore` and can be regenerated with the comma
 - Wagner J. et al. Benchmarking challenging small variants with linked and long reads (GIAB v4.2.1 benchmark). doi:10.1101/2020.07.24.212712
 - Krusche P. et al. Best practices for benchmarking germline small-variant calls in human genomes. Nat Biotechnol 37, 555-560 (2019). doi:10.1038/s41587-019-0054-x
 - Cleary J.G. et al. Comparing variant call files for performance benchmarking of next-generation sequencing variant calling pipelines. bioRxiv (2015). doi:10.1101/023754
+- Danecek P. et al. Twelve years of SAMtools and BCFtools. GigaScience 10, giab008 (2021). doi:10.1093/gigascience/giab008
+- Garrison E. and Marth G. Haplotype-based variant detection from short-read sequencing. arXiv:1207.3907 (2012).
+- Poplin R. et al. Scaling accurate genetic variant discovery to tens of thousands of samples. bioRxiv (2018). doi:10.1101/201178
+- Schneider V.A. et al. Evaluation of GRCh38 and de novo haploid genome assemblies demonstrates the enduring quality of the reference assembly. Genome Res 27, 849-864 (2017). doi:10.1101/gr.213611.116
 
 (c) 2026 Sneha Sharma. All rights reserved.
