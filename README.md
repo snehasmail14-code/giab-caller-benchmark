@@ -137,24 +137,31 @@ Without a QUAL cutoff, SNPs and indels (the "non-SNP" class, which also contains
 ## Status
 - [x] Reference, truth set and read slice prepared and checked
 - [x] bcftools calling
-- [x ] vcfeval evaluation of bcftools
-- [ ] FreeBayes and GATK
-- [ ] Comparison table, plots and written interpretation
+- [x] vcfeval evaluation of all callers
+- [x] FreeBayes and GATK calling
+- [x] Comparison table and written interpretation (README, FINDINGS.md)
+- [ ] Plots
 
 ## Tools
-samtools, bcftools, RTG Tools 3.13 (installed with conda). Exact versions of all tools will be listed once the analysis is complete.
+samtools 1.25, bcftools 1.25, FreeBayes 1.3.10 and RTG Tools 3.13 (conda env `check`); GATK 4.6.2.0 (separate conda env `gatk`).
 
 ## Notes on compute
-Everything is run on a laptop with about 3 GB of RAM, so regions are kept small and memory limits are set for RTG Tools. This also shapes how GATK will be run.
+Everything was run on a laptop with about 3 GB of RAM (WSL sees about 2.8 GB). The region was kept to 10 Mb, RTG Tools was limited with RTG_MEM=1500m and GATK with -Xmx1500m. GATK peaked at about 0.96 GB of Java memory.
 
 ## Limitations
 - One sample and one 10 Mb region, so results should not be generalised to the whole genome.
 - The truth set covers high-confidence regions only. Difficult regions (repeats, segmental duplications and others) are excluded, which makes performance look better than it would genome-wide.
 - Reads were subsampled to about 31x, and results can differ at other coverages.
+- Best-cutoff numbers are chosen using the truth set, so they are optimistic.
+- Runtimes come from a single run each, and GATK used 4 threads while bcftools and FreeBayes used about one core, so they are not a same-resources comparison.
+- FreeBayes SNP and indel numbers depend on how its variants are written (original vs atomized); see FINDINGS.md, section D.
 
 ## Repository layout
 ```
 results/calls/   variant calls (VCF)
+results/eval_*/  vcfeval output for each call set
+results/stats/   stats, runtimes and evidence files
+FINDINGS.md      detailed findings, each with its status
 data/            read slice (not tracked by git)
 resources/       reference and truth files (not tracked by git)
 ```
