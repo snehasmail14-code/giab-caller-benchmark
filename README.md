@@ -114,6 +114,8 @@ The same command was run for every call set, changing only `-c results/calls/X.v
 - GATK was the slowest and used 4 threads, so runtimes are not a same-resources comparison.
 - All findings, each with its status (observed, supported, untested), are in `FINDINGS.md`.
 
+![Indel F-measure per caller](results/plots/indel_f_measure.png)
+
 ### bcftools in detail
 
 
@@ -140,7 +142,7 @@ Without a QUAL cutoff, SNPs and indels (the "non-SNP" class, which also contains
 - [x] vcfeval evaluation of all callers
 - [x] FreeBayes and GATK calling
 - [x] Comparison table and written interpretation (README, FINDINGS.md)
-- [ ] Plots
+- [x] Plot (indel F-measure)
 
 ## Tools
 samtools 1.25, bcftools 1.25, FreeBayes 1.3.10 and RTG Tools 3.13 (conda env `check`); GATK 4.6.2.0 (separate conda env `gatk`).
