@@ -1,0 +1,1 @@
+GATK vcfeval inside BED, all calls (lowest QUAL rows; SNP+indel sums match summary): SNP TP 13211 FP 35 FN 91 P 0.9974 R 0.9932 F 0.9953; indel TP 2022 FP 28 FN 48 P 0.9863 R 0.9768 F 0.9816; overall TP 15233 FP 63 FN 139 P 0.9959 R 0.9910 F 0.9934; best QUAL 39.640 F 0.9936
